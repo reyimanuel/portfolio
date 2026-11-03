@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { profile } from "@/data/portfolio";
 import { SystemMapFallback } from "@/components/SystemMap";
+import { ShaderAnimation } from "@/components/ui/shader-animation";
 
 // Dynamically load the 3D SystemMap on the client
 const SystemMap = dynamic(
@@ -33,8 +34,11 @@ export function Hero() {
   });
 
   return (
-    <section id="hero" className="relative flex min-h-[90vh] items-center py-16 md:py-24">
-      <div className="mx-auto w-full max-w-6xl px-6">
+    <section id="hero" className="relative flex min-h-[90vh] items-center overflow-hidden py-16 md:py-24">
+      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
+        <ShaderAnimation />
+      </div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-14">
           {/* Left content (takes ~55% on desktop) */}
           <div className="flex-1">
