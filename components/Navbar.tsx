@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { navLinks, profile } from "@/data/portfolio";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useActiveSection } from "@/hooks/useScrollReveal";
 
 export function Navbar() {
@@ -64,12 +63,10 @@ export function Navbar() {
                 </a>
               ))}
             </nav>
-            <ThemeToggle />
           </div>
 
           {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}
@@ -141,7 +138,6 @@ function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
             <span>{profile.name}</span>
           </a>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <button
               type="button"
               onClick={onClose}

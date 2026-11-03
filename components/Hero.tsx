@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { profile } from "@/data/portfolio";
 import { SystemMapFallback } from "@/components/SystemMap";
-import { ShaderAnimation } from "@/components/ui/shader-animation";
+import { BlackHole } from "@/components/ui/black-hole";
 
 // Dynamically load the 3D SystemMap on the client
 const SystemMap = dynamic(
@@ -35,8 +35,16 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative flex min-h-[90vh] items-center overflow-hidden py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
-        <ShaderAnimation />
+      <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
+        <BlackHole
+          color1="#0891b2"
+          color2="#09090b"
+          color3="#67e8f9"
+          speed={0.45}
+          scale={1.35}
+          noise={0.1}
+          className="absolute inset-0"
+        />
       </div>
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-14">
