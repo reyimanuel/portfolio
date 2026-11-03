@@ -1,19 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import { profile } from "@/data/portfolio";
-import { SystemMapFallback } from "@/components/SystemMap";
+import ElectricLogo from "@/components/ui/electric-logo";
 import { BlackHole } from "@/components/ui/black-hole";
-
-// Dynamically load the 3D SystemMap on the client
-const SystemMap = dynamic(
-  () => import("@/components/SystemMap").then((mod) => mod.SystemMap),
-  {
-    ssr: false,
-    loading: () => <SystemMapFallback />,
-  }
-);
 
 export function Hero() {
   const [mounted, setMounted] = useState(false);
@@ -35,14 +25,17 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative flex min-h-[90vh] items-center overflow-hidden py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        aria-hidden="true"
+      >
         <BlackHole
           color1="#0891b2"
           color2="#09090b"
           color3="#67e8f9"
-          speed={0.45}
-          scale={1.35}
-          noise={0.1}
+          speed={0.35}
+          scale={1.45}
+          noise={0.08}
           className="absolute inset-0"
         />
       </div>
@@ -133,9 +126,23 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right side — 3D Interactive System Map */}
-          <div className="mt-10 w-full shrink-0 md:mt-0 md:w-105 lg:w-115 h-90 lg:h-100" style={getRevealStyle(300)}>
-            <SystemMap />
+          {/* Right side — interactive electric mark */}
+          <div
+            className="mt-10 h-90 w-full shrink-0 md:mt-0 md:h-100 md:w-105 lg:h-115 lg:w-115"
+            style={getRevealStyle(300)}
+          >
+            <ElectricLogo
+              color="#f0fdff"
+              glowColor="#0891b2"
+              scale={0.68}
+              strands={4}
+              bend={0.6}
+              crackle={1.5}
+              arcs={1}
+              speed={2.2}
+              interactive
+
+            />
           </div>
         </div>
       </div>
