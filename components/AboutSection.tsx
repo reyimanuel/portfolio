@@ -1,6 +1,8 @@
-import Image from "next/image";
+"use client";
+
 import { profile } from "@/data/portfolio";
 import { SectionHeader } from "@/components/SectionHeader";
+import ProfileCard from "@/components/ui/profile-card";
 
 export function AboutSection() {
   return (
@@ -8,9 +10,9 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader label="ABOUT" title="A Bit More" />
 
-        <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
+        <div className="mt-16 flex flex-col gap-12 md:flex-row md:items-start md:gap-16">
           {/* Left column */}
-          <div>
+          <div className="min-w-0 md:flex-1">
             <p className="text-lg leading-relaxed text-fg-secondary whitespace-pre-wrap">
               {profile.bio}
             </p>
@@ -25,29 +27,30 @@ export function AboutSection() {
             </p>
           </div>
 
-          {/* Right column — Photo */}
-          <div className="flex items-start justify-center md:justify-end">
-            <div className="relative w-full max-w-70">
-              {/* Decorative offset border */}
-              <div className="absolute -right-2 -bottom-2 h-full w-full rounded-lg border border-accent/20" aria-hidden="true" />
-
-              {/* Photo container */}
-              <div className="relative overflow-hidden rounded-lg border border-border-primary bg-linear-to-b from-accent-muted to-bg-secondary">
-                <Image
-                  src="/about.png"
-                  alt={profile.name}
-                  width={280}
-                  height={350}
-                  className="relative z-10 h-auto w-full object-cover object-top"
-                  priority={false}
-                />
-              </div>
-
-              {/* Caption */}
-              <p className="mt-4 font-mono text-xs text-fg-muted text-right">
-                {profile.location}
-              </p>
-            </div>
+          {/* Right column — Interactive profile card */}
+          <div className="flex w-full items-start justify-center md:w-100 md:shrink-0 md:justify-end">
+            <ProfileCard
+              name={profile.name}
+              title={profile.title}
+              handle="reyimanuel"
+              status="Available"
+              contactText="Contact"
+              avatarUrl="/about.png"
+              miniAvatarUrl="/about.png"
+              holo={0.7}
+              glare={0.45}
+              tiltStrength={10}
+              parallax={7}
+              radius={14}
+              enableTilt
+              intro
+              showUserInfo
+              enableMobileTilt={false}
+              theme="dark"
+              onContactClick={() => {
+                window.location.hash = "contact";
+              }}
+            />
           </div>
         </div>
       </div>
