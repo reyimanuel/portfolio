@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import type { Project } from "@/data/portfolio";
 import { Lightbox } from "@/components/Lightbox";
@@ -183,6 +183,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <Lightbox
           images={project.images}
           alt={project.title}
+          description={project.description}
           initialIndex={lightboxIndex}
           triggerRect={lightboxRect}
           onIndexChange={setActiveImage}

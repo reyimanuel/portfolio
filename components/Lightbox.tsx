@@ -7,6 +7,7 @@ import Image from "next/image";
 interface LightboxProps {
   images: string[];
   alt: string;
+  description?: string;
   initialIndex?: number;
   onClose: () => void;
   triggerRect?: DOMRect | null;
@@ -22,6 +23,7 @@ interface LightboxProps {
 export function Lightbox({
   images,
   alt,
+  description,
   initialIndex = 0,
   onClose,
   triggerRect,
@@ -32,10 +34,10 @@ export function Lightbox({
   const [isOpen, setIsOpen] = useState(false);
 
   // Standard viewport bounds for the expanded image
-  const TARGET_TOP = "12.5vh";
+  const TARGET_TOP = description ? "8vh" : "12.5vh";
   const TARGET_LEFT = "4vw";
   const TARGET_WIDTH = "92vw";
-  const TARGET_HEIGHT = "75vh";
+  const TARGET_HEIGHT = description ? "62vh" : "75vh";
 
   // State to manage the FLIP transition style for the image wrapper
   const [style, setStyle] = useState<React.CSSProperties>(
@@ -58,9 +60,9 @@ export function Lightbox({
   );
 
   useEffect(() => {
-    setMounted(true);
     // Double requestAnimationFrame ensures initial strict styles are painted BEFORE transitioning
     const timer = requestAnimationFrame(() => {
+      setMounted(true);
       requestAnimationFrame(() => {
         setIsOpen(true);
         if (triggerRect) {
@@ -85,7 +87,7 @@ export function Lightbox({
       });
     });
     return () => cancelAnimationFrame(timer);
-  }, [triggerRect]);
+  }, [TARGET_HEIGHT, TARGET_TOP, triggerRect]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
@@ -239,7 +241,7 @@ export function Lightbox({
 
       {/* Main Image Container — Animated directly via inline styles for FLIP effect */}
       <div
-        className="absolute z-10 flex items-center justify-center overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto touch-pan-y"
+        className="lightbox-image-panel absolute z-10 flex items-center justify-center overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto touch-pan-y"
         style={style}
         onClick={(e) => e.stopPropagation()} // don't close when clicking the image itself
         onTouchStart={onTouchStart}
@@ -320,8 +322,24 @@ export function Lightbox({
         </>
       )}
 
+      {description && (
+        <section
+          className={`lightbox-description absolute inset-x-4 bottom-4 z-20 mx-auto max-w-3xl rounded-xl border border-border-primary bg-bg-secondary/95 p-4 shadow-2xl backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto sm:inset-x-6 sm:p-5 md:max-w-4xl ${
+            isOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+          aria-label={`${alt} description`}
+        >
+          <h2 className="text-sm font-semibold text-fg-primary sm:text-base">
+            {alt}
+          </h2>
+          <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-relaxed text-fg-secondary sm:max-h-28">
+            {description}
+          </p>
+        </section>
+      )}
+
       {/* Bottom Thumbnail Strip */}
-      {images.length > 1 && (
+      {images.length > 1 && !description && (
         <div
           className={`absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2.5 rounded-xl border border-border-primary bg-bg-secondary/85 p-2 shadow-xl backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto ${
             isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
