@@ -44,9 +44,7 @@ export default function Home() {
         <hr className="border-border-subtle" />
       </div>
 
-      <ScrollReveal>
-        <ProjectsSection />
-      </ScrollReveal>
+      <ProjectsSection />
 
       {/* Thin divider */}
       <div className="mx-auto max-w-6xl px-6">
